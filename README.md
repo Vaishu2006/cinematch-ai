@@ -19,7 +19,7 @@ process simple, visual, and recruiter/demo friendly.
 
 ## 🌐 Live Demo
 
-🚀 **Live Application:** `https://cinematch-ai-vaishus.streamlit.app/`
+🚀 **Live Application:** https://cinematch-ai-vaishus.streamlit.app/
 
 > After deploying the project, replace the placeholder above with your
 > actual Streamlit Cloud URL.
