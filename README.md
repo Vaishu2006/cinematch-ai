@@ -1,94 +1,73 @@
 # 🎬 CinemaMatch AI
 
-### AI-Powered Content-Based Movie Recommendation System
+## AI-Powered Content-Based Movie Recommendation System
 
-CinemaMatch AI is a machine-learning-based movie recommendation system that recommends movies similar to a movie selected by the user.
+CinemaMatch AI is an interactive machine-learning-based movie recommendation system that helps users discover movies similar to a movie they already enjoy.
 
-The system analyzes movie **plot/overview, genres, keywords, cast, and director** to identify movies with similar content.
+The system uses a **Content-Based Filtering** approach. Instead of relying on ratings from other users, it analyzes the characteristics of movies such as:
 
----
-
-## 🚀 Live Demo
-
-🔗 **Live Application:**  
-[https://cinematch-ai-vaishus.streamlit.app/]
-
-
-
----
-
-## 📌 Project Overview
-
-Finding a movie to watch can be difficult when there are thousands of options available.
-
-CinemaMatch AI solves this problem using a **content-based recommendation approach**.
-
-The system takes a movie selected by the user and compares its content features with other movies in the dataset. It then recommends the movies with the highest similarity scores.
-
----
-
-## ✨ Features
-
-- 🎬 Movie recommendation based on content similarity
-- 🔎 Search/select from thousands of movies
-- 🎭 Genre-based filtering
-- 🧠 AI-powered content-based recommendations
-- 📖 Uses movie plot/overview information
-- 🏷️ Uses genres and keywords
-- 🎭 Uses top cast members
-- 🎬 Uses movie director
-- 📊 Cosine similarity-based recommendation
-- 🌐 Interactive Streamlit web interface
-- 🎨 Modern dark-themed UI
-- 📱 User-friendly movie discovery experience
-
----
-
-## 🧠 How It Works
-
-CinemaMatch AI follows these main steps:
-
-### 1. Data Collection
-
-The project uses the TMDB 5000 Movies and Credits datasets.
-
-The datasets contain information such as:
-
-- Movie title
-- Movie overview
+- Movie overview/story
 - Genres
 - Keywords
-- Cast
-- Crew
+- Top cast members
+- Director
 
-### 2. Data Preprocessing
+These features are combined into a single representation called **movie tags**. The tags are then converted into numerical vectors using **CountVectorizer**, and **Cosine Similarity** is used to identify movies with similar content.
 
-The movie information is cleaned and transformed into useful features.
+The final recommendations are presented through an interactive **Streamlit web application**.
 
-The system:
+---
 
-- Converts JSON-like fields into Python lists
-- Extracts genres
-- Extracts keywords
-- Selects the top 3 cast members
-- Extracts the director
-- Splits movie overviews into words
-- Removes spaces from names
-- Converts text to lowercase
+# 🚀 Live Demo
 
-### 3. Tag Creation
+🔗 **Try CinemaMatch AI:**  
+[https://cinematch-ai-vaishus.streamlit.app/]
 
-The important movie information is combined into a single `tags` field.
+> Replace `YOUR_STREAMLIT_LIVE_LINK` with the actual Streamlit deployment URL after deployment.
 
-The tags contain information from:
+---
+
+# 📌 Project Overview
+
+With thousands of movies available across different platforms, finding a movie similar to something you already enjoy can be difficult.
+
+CinemaMatch AI addresses this problem by analyzing the content of movies and finding other movies with similar characteristics.
+
+For example:
 
 ```text
-Overview
-+
-Genres
-+
-Keywords
-+
-Cast
-+
-Director
+User selects:
+Avatar
+
+        ↓
+
+System analyzes:
+• Overview
+• Genres
+• Keywords
+• Cast
+• Director
+
+        ↓
+
+Text preprocessing
+
+        ↓
+
+CountVectorizer
+
+        ↓
+
+Movie feature vectors
+
+        ↓
+
+Cosine Similarity
+
+        ↓
+
+Similarity scores
+
+        ↓
+
+Top 5 similar movies
